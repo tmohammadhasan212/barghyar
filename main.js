@@ -1,4 +1,5 @@
 import './style.css'
+import {reading} from './lesson-reading'
 import {brandLessons,brandTests,showBrands} from './brands'
 import '@fontsource/vazirmatn/400.css'
 import '@fontsource/vazirmatn/700.css'
@@ -160,7 +161,10 @@ if(!lab.hidden){
  machine(!!entry)
  view(entry?entry.tool==='cycle'?2:0:id)
 }
-$('article').innerHTML=body.map(s=>{let [h,p]=s.split('|');return '<h2>'+h+'</h2><p>'+p+'</p>'}).join('')+
+const sections = [...reading[id], ...body.map(section => section.split('|'))]
+$('article').innerHTML=sections.map(([heading, paragraph]) =>
+  '<h2>'+heading+'</h2><p>'+paragraph+'</p>'
+).join('')+
 ([5,6,9].includes(id)?'<button id="tools">باز کردن ابزار فروش</button>':'')+
 '<div id="test"><b>تمرین درس</b><h3>'+tests[id][0]+'</h3>'+tests[id].slice(1,4).map(s=>'<button>'+s+'</button>').join('')+'<p></p></div><button id="next">'+(id===lessons.length-1?'گزارش دوره':'درس بعدی')+icon('arrow-left')+'</button>'
 if(entry)addIndustry($('article'),entry)
